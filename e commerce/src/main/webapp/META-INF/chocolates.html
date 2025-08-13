@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cholocates- Instamart</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 30px 0;
+      color: #333;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin: 12px 0 6px;
+      color: #444;
+    }
+
+    .price {
+      color: #27ae60;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .qty-input {
+      width: 60px;
+      padding: 5px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .add-btn {
+      background-color: #ff7043;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background-color: #e64a19;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>chocolate Varieties</h2>
+  <div class="product-grid">
+
+    <!-- Product card template -->
+    <div class="product-card">
+      <img src="images/5 star.jpg" alt="Apple">
+      <h3>5 star</h3>
+      <div class="price">₹10</div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Apple', 120)">
+        <input type="hidden" name="productName" value="Apple">
+        <input type="hidden" name="price" value="120">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+    <div class="product-card">
+      <img src="images/dairy milk.jpg" alt="Mango">
+      <h3>Dairy milk</h3>
+      <div class="price">₹90 </div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Mango', 90)">
+        <input type="hidden" name="productName" value="Mango">
+        <input type="hidden" name="price" value="90">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+    <div class="product-card">
+      <img src="images/snickers.jpg" alt="Banana">
+      <h3>Snickers</h3>
+      <div class="price">₹45 </div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Banana', 45)">
+        <input type="hidden" name="productName" value="Banana">
+        <input type="hidden" name="price" value="45">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+    <div class="product-card">
+      <img src="images/ferro.jpg" alt="Blueberry">
+      <h3>Ferro</h3>
+      <div class="price">₹95 </div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Blueberry', 95)">
+        <input type="hidden" name="productName" value="Blueberry">
+        <input type="hidden" name="price" value="95">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+    <div class="product-card">
+      <img src="images/pomo.jpg" alt="Pomogranate">
+      <h3>Pomogranate</h3>
+      <div class="price">₹45 / kg</div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Pomogranate', 45)">
+        <input type="hidden" name="productName" value="Pomogranate">
+        <input type="hidden" name="price" value="45">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+    <div class="product-card">
+      <img src="images/guava.jpg" alt="Guava">
+      <h3>Guava</h3>
+      <div class="price">₹45 / kg</div>
+      <form action="CartServlet" method="post" onsubmit="return confirmAdd(this, 'Guava', 45)">
+        <input type="hidden" name="productName" value="Guava">
+        <input type="hidden" name="price" value="45">
+        <input class="qty-input" type="number" name="quantity" min="1" max="10" value="1">
+        <input type="submit" class="add-btn" value="Add to Cart">
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    function confirmAdd(form, product, price) {
+      const quantity = form.querySelector('input[name="quantity"]').value;
+      const total = quantity * price;
+      alert(`✅ ${product} added to cart.\nQuantity: ${quantity} kg\nTotal: ₹${total}`);
+      return true; // allow form to submit to CartServlet
+    }
+  </script>
+
+</body>
+</html>

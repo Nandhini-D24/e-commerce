@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instamart - Register</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { margin:0; padding:0; font-family:'Segoe UI',sans-serif; background: linear-gradient(to right,#00b09b,#96c93d); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .card { background:#fff; padding:30px; border-radius:12px; width:350px; box-shadow:0 0 15px rgba(0,0,0,0.2); position: relative; }
+    h2 { text-align:center; margin-bottom:20px; }
+    label { display:block; font-weight:500; margin:8px 0 4px; }
+    input { width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; margin-bottom:15px; }
+    button { width:100%; padding:12px; background:#007bff; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+    button:hover { background:#0056b3; }
+    .small { text-align:center; margin-top:12px; font-size:14px; }
+    .small a { color:#28a745; text-decoration:none; }
+    .alert { position: fixed; top: 20px; left:50%; transform:translateX(-50%); padding:14px 20px; border-radius:8px; color:#fff; font-weight:600; display:flex; gap:10px; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.2); z-index:1000; min-width:300px; }
+    .alert.success { background:#28a745; }
+    .alert.error { background:#d9534f; }
+    .alert.warning { background:#f0ad4e; color:#333; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div id="banner" class="alert hidden"></div>
+
+  <div class="card">
+    <h2>Register</h2>
+    <form id="register-form" action="RegisterServlet" method="post" novalidate>
+      <label for="name">Name</label>
+      <input type="text" name="name" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" required pattern="^[\w.%+-]+@[\w.-]+\.[A-Za-z]{2,6}$" title="Enter a valid email address">
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+
+      <button type="submit">Register</button>
+    </form>
+    <div class="small">
+      Already have an account? <a href="login.html">Login</a>
+    </div>
+  </div>
+
+  <!-- banner placeholder at top of body, ensure this div exists -->
+
+
+<script>
+  function showBanner(msg, bgColor) {
+    const b = document.getElementById("banner");
+    b.textContent = msg;
+    b.style.background = bgColor;
+    b.style.display = "flex";
+    setTimeout(() => { b.style.display = "none"; }, 2500);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("msg") === "registered") {
+    showBanner("Registered successfully. Redirecting to login...", "#28a745");
+    setTimeout(() => { window.location.href = "login.html"; }, 800);
+  } else if (params.get("error") === "exists") {
+    showBanner("Email already registered. Redirecting to login...", "#f0ad4e");
+    setTimeout(() => { window.location.href = "login.html"; }, 800);
+  } else if (params.get("error") === "invalid") {
+    showBanner("Invalid email. Only Gmail addresses allowed (e.g., user@gmail.com).", "#d9534f");
+  } else if (params.get("error") === "missing") {
+    showBanner("All fields are required.", "#d9534f");
+  } else if (params.get("error") === "failed") {
+    showBanner("Registration failed. Try again.", "#d9534f");
+  } else if (params.get("error") === "exception") {
+    showBanner("Unexpected error. Try later.", "#d9534f");
+  }
+</script>
+  
+</body>
+</html>
+
+

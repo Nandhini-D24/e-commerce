@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Instamart - Login</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { margin:0; padding:0; font-family:'Segoe UI',sans-serif; background: linear-gradient(to right,#00b09b,#96c93d); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+    .card { background:#fff; padding:30px; border-radius:12px; width:350px; box-shadow:0 0 15px rgba(0,0,0,0.2); position: relative; }
+    h2 { text-align:center; margin-bottom:20px; }
+    label { display:block; font-weight:500; margin:8px 0 4px; }
+    input { width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; margin-bottom:15px; }
+    button { width:100%; padding:12px; background:#28a745; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:16px; }
+    button:hover { background:#218838; }
+    .small { text-align:center; margin-top:12px; font-size:14px; }
+    .small a { color:#007bff; text-decoration:none; }
+    .alert { position: fixed; top: 20px; left:50%; transform:translateX(-50%); padding:14px 20px; border-radius:8px; color:#fff; font-weight:600; display:flex; gap:10px; align-items:center; box-shadow:0 6px 20px rgba(0,0,0,0.2); z-index:1000; min-width:300px; }
+    .alert.success { background:#28a745; }
+    .alert.error { background:#d9534f; }
+    .alert.warning { background:#f0ad4e; color:#333; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div id="banner" class="alert hidden"></div>
+  <div id="banner" style="
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 600;
+    display: none;
+    z-index: 1000;
+"></div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <form action="LoginServlet" method="post" id="login-form">
+      <label for="email">Email</label>
+      <input type="text" name="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" required>
+
+      <button type="submit">Login</button>
+    </form>
+    <div class="small">
+      Don't have an account? <a href="register.html">Register</a>
+    </div>
+  </div>
+
+<script>
+  function showBanner(msg, bgColor) {
+    const b = document.getElementById("banner");
+    b.textContent = msg;
+    b.style.background = bgColor;
+    b.style.display = "flex";
+    setTimeout(() => { b.style.display = "none"; }, 2500);
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("msg") === "loginSuccess") {
+    showBanner("Login successful. Redirecting...", "#28a745");
+    setTimeout(() => { window.location.href = "index.jsp"; }, 800);
+  } else if (params.get("error") === "badcred") {
+    showBanner("Incorrect email or password.", "#d9534f");
+  }
+</script>
+</body>
+</html>
+
